@@ -5,14 +5,14 @@ import streamlit as st
 import os
 import google.generativeai as genai
 
-genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
+genai.configure(api_key=os.getenv("GOOGLE_API_KEY")) #type: ignore
 
 #Function to load Gemini pro model and get response
-model=genai.GenerativeModel("gemini-2.5-flash")
+model=genai.GenerativeModel("gemini-2.5-flash") #type: ignore
 chat = model.start_chat(history=[])
 
-def get_gemini_response(question):
-    response = chat.send_message(question,stream=True)
+def get_gemini_response(question): #type: ignore
+    response = chat.send_message(question,stream=True) #type: ignore
     return response
 
 # Initialize the streamlit app
